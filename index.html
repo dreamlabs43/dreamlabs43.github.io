@@ -25,12 +25,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
 /* Warm kitchen ramp: page, card and raised surfaces are tints of one warm
-   neutral. Brand orange lives in the logo, the hero image and one action. */
+   neutral. Brand orange lives in the logo, the hero image and one action;
+   display text uses a deeper orange that clears 4:1 on the page. */
 :root{
   --page:#f7f4ee; --card:#fdfbf7; --raised:#efe9df;
-  --ink:#1f1b16; --secondary:#5e554a; --muted:#7b7266;
+  --ink:#1f1b16; --secondary:#5e554a; --muted:#6f665b;
   --line:rgba(31,27,22,.09);
-  --brand:#e96b3c;            /* logo + large display text only */
+  --brand:#e96b3c;            /* logo and illustration only */
+  --brand-text:#cc4f22;       /* large display text, 4.1:1 on page */
   --accent:#b84a12;           /* orange dark enough for small text */
   --btn:#c24a17;              /* orange dark enough for white text */
   --btn-ink:#fff;
@@ -41,19 +43,19 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.6;background:var(--page);font-size:15px}
 a{color:var(--accent)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
-::selection{background:var(--brand);color:#fff}
+::selection{background:var(--btn);color:#fff}
 
 /* Header: quiet, 64px, hairline divider */
 header.site{position:sticky;top:0;z-index:50;background:var(--page);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:16px;min-height:64px;padding-top:12px;padding-bottom:12px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:17px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:17px}
 .logo img{width:36px;height:36px;border-radius:50%;flex:none}
 nav.main{margin-left:auto;display:flex;gap:24px;align-items:center}
 nav.main a{color:var(--secondary);text-decoration:none;font-weight:500;font-size:15px;transition:color 150ms var(--ease)}
 nav.main a:hover{color:var(--ink)}
 nav.main a.active{color:var(--accent)}
 nav.main a.btn{color:var(--btn-ink)}
-.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:500;border:1px solid var(--btn);transition:background-color 150ms var(--ease),border-color 150ms var(--ease);font-size:15px;line-height:1.2}
+.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:500;border:1px solid var(--btn);transition:background-color 150ms var(--ease),border-color 150ms var(--ease),transform 150ms var(--ease);font-size:15px;line-height:1.2}
 .btn:hover{background:#a93f13;border-color:#a93f13}
 .btn:active{transform:scale(.98)}
 .btn.small{padding:8px 16px;font-size:14px}
@@ -62,59 +64,57 @@ nav.main a.btn{color:var(--btn-ink)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 main{max-width:1120px;margin:0 auto}
-section{padding:80px 32px}
-.eyebrow{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--muted);margin:0 0 16px}
-.eyebrow img{width:20px;height:20px;border-radius:50%;flex:none}
-h2{font-size:32px;line-height:1.15;font-weight:500;margin:0 0 16px;letter-spacing:-.02em}
+section{padding:64px 32px}
+.eyebrow{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 16px}
+h2{font-size:32px;line-height:1.15;font-weight:500;margin:0 0 16px;letter-spacing:-.01em}
 .lede{max-width:600px;margin:0;color:var(--secondary);font-size:16px}
 
 /* Hero: asymmetric split, text left, illustration right, vertically centred */
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;min-height:calc(100vh - 64px);padding-top:96px;padding-bottom:96px;animation:rise 400ms var(--ease) both}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;min-height:min(calc(100vh - 64px),680px);padding-top:80px;padding-bottom:80px;animation:rise 400ms var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .hero .eyebrow{margin-bottom:20px}
 .hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1.05;margin:0 0 20px;letter-spacing:-.02em}
-.hero h1 em{font-style:normal;color:var(--brand)}
+.hero h1 em{font-style:normal;color:var(--brand-text)}
 .hero p.sub{font-size:18px;line-height:1.5;color:var(--secondary);max-width:480px;margin:0 0 32px}
 .hero .cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .hero figure{margin:0}
-.hero figure img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block;border-radius:16px}
+.hero figure img{width:100%;height:100%;min-height:480px;object-fit:cover;display:block;border-radius:16px}
 
 /* Impact: two stats, left aligned, figures in tabular numerals */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
-.stat{font-size:40px;line-height:1;font-weight:500;color:var(--brand);font-variant-numeric:tabular-nums;margin:0 0 8px}
+.stat{font-size:40px;line-height:1;font-weight:500;color:var(--brand-text);font-variant-numeric:tabular-nums;margin:0 0 8px}
 .stat-label{color:var(--secondary);margin:0;max-width:400px}
 
 /* Why it matters: copy left, challenge facts in a quiet card right */
 .split{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
 .split .lede + .lede{margin-top:24px}
 .fact-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.fact-card h3{font-size:15px;font-weight:600;margin:0 0 12px}
+.fact-card h3{font-size:15px;font-weight:500;margin:0 0 12px}
 .fact-card p{margin:0;color:var(--secondary)}
 .fact-card p + p{margin-top:12px}
 .fact-card .meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted)}
 
-/* Approach: two rows, cards share one padding, numbers are quiet mono meta */
-.grid{display:grid;gap:24px;margin-top:48px}
-.grid.two{grid-template-columns:1fr 1fr}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted);margin:0 0 12px}
-.card h3{font-size:18px;font-weight:500;margin:0 0 8px}
-.card p{margin:0;color:var(--secondary)}
+/* Approach: one ruled list, mono numbers, title left and description right */
+.steps{margin-top:40px;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:48px 240px 1fr;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.step .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted);margin:0}
+.step h3{font-size:18px;font-weight:500;margin:0}
+.step p{margin:0;color:var(--secondary)}
 
 /* Get involved: deepened orange panel, left aligned, one button + text links */
-.involved{background:var(--btn);color:#fff;border-radius:20px;padding:48px;margin:0 32px 80px}
-.involved .eyebrow{color:#ffd9c2}
+.involved{background:var(--btn);color:#fff;border-radius:20px;padding:48px;margin:0 32px 64px}
+.involved .eyebrow{color:#fff}
 .involved h2{color:#fff}
-.involved p{color:#ffe9dd;max-width:560px;margin:0 0 32px}
+.involved p{color:#fff;max-width:560px;margin:0 0 32px}
 .involved .cta-row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .involved .btn{background:#fff;color:var(--btn);border-color:#fff}
 .involved .btn:hover{background:var(--raised);border-color:var(--raised)}
-.involved a.textlink{color:#fff;text-decoration:none;font-weight:500;transition:opacity 150ms var(--ease)}
-.involved a.textlink:hover{opacity:.8}
+.involved a.textlink{color:#fff;font-weight:500;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:4px;transition:text-decoration-color 150ms var(--ease)}
+.involved a.textlink:hover{text-decoration-color:#fff}
 
 footer{background:#221d17;color:#cfc7bb;padding:64px 32px 32px}
 footer .wrap{max-width:1120px}
-footer a{color:#ffc928}
+footer a{color:#f08a5d;text-underline-offset:3px}
 footer h3{color:#fff;margin:0 0 12px;font-weight:500;font-size:17px}
 footer p{margin:0}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px}
@@ -126,11 +126,12 @@ footer p{margin:0}
   .hero img{min-height:0}
   .split{grid-template-columns:1fr;gap:32px}
   .stats{grid-template-columns:1fr;gap:32px}
-  .grid.two{grid-template-columns:1fr}
+  .step{grid-template-columns:32px 1fr;gap:8px 16px}
+  .step p:last-child{grid-column:2}
   .foot-grid{grid-template-columns:1fr;gap:32px}
-  section{padding:64px 24px}
+  section{padding:48px 24px}
   .wrap{padding:0 24px}
-  .involved{margin:0 24px 64px;padding:32px}
+  .involved{margin:0 24px 48px;padding:32px}
 }
 @media (max-width:760px){
   nav.main a:not(.btn){display:none}
@@ -150,8 +151,8 @@ footer p{margin:0}
 <!-- Hero -->
 <section class="hero">
 <div>
-<p class="eyebrow"><img src="assets/logo-mark.png" alt="" width="20" height="20">DECA × National Pediatric Cancer Foundation</p>
-<h1>Together, we're <em>cooking up a cure.</em></h1>
+<p class="eyebrow">DECA × National Pediatric Cancer Foundation</p>
+<h1>Together, we're <em>cooking up a cure</em></h1>
 <p class="sub">Grade 11 DECA students at The Woodlands Secondary School in Mississauga, raising $10,000 for the National Pediatric Cancer Foundation.</p>
 <div class="cta-row">
 <a class="btn" href="https://give.nationalpcf.org/team/868744">Donate</a>
@@ -165,7 +166,7 @@ footer p{margin:0}
 
 <!-- Our impact -->
 <section id="impact">
-<p class="eyebrow"><img src="assets/logo-mark.png" alt="" width="20" height="20">Our impact</p>
+<p class="eyebrow">Our impact</p>
 <h2>Our $10,000 goal</h2>
 <p class="lede">Every dollar funds research into safer, more effective treatments for childhood cancer.</p>
 <div class="stats">
@@ -176,7 +177,7 @@ footer p{margin:0}
 
 <!-- Why it matters -->
 <section id="why">
-<p class="eyebrow"><img src="assets/logo-mark.png" alt="" width="20" height="20">Why it matters</p>
+<p class="eyebrow">Why it matters</p>
 <div class="split">
 <div>
 <h2>Pediatric cancer is the leading cause of death by disease in children</h2>
@@ -193,19 +194,19 @@ footer p{margin:0}
 
 <!-- Our approach -->
 <section id="approach">
-<p class="eyebrow"><img src="assets/logo-mark.png" alt="" width="20" height="20">Our approach</p>
+<p class="eyebrow">Our approach</p>
 <h2>What we're doing</h2>
-<div class="grid two">
-<div class="card"><p class="num">01</p><h3>Corporate sponsorships</h3><p>Seeking $1,000–$5,000 sponsorships from local businesses and community organizations.</p></div>
-<div class="card"><p class="num">02</p><h3>Community fundraising</h3><p>Donations through our NPCF team page, $1–2 per share with a cap on max donations, and milestones with incentives — like a pie-in-the-face if we reach $1,000.</p></div>
-<div class="card"><p class="num">03</p><h3>Social media</h3><p>Follow our campaign on <a href="https://www.instagram.com/dreamlabs_43">Instagram</a> and <a href="https://www.youtube.com/@dreamlabs43">YouTube</a> — reels, day-in-the-life, patient stories, and cooking challenges.</p></div>
-<div class="card"><p class="num">04</p><h3>Community events</h3><p>Cook-offs, hot wing challenges, live streams, and collabs with other accounts and community members — the cooking theme, out in the open.</p></div>
+<div class="steps">
+<div class="step"><p class="num">01</p><h3>Corporate sponsorships</h3><p>Seeking $1,000–$5,000 sponsorships from local businesses and community organizations.</p></div>
+<div class="step"><p class="num">02</p><h3>Community fundraising</h3><p>Donations through our NPCF team page, $1–2 per share with a cap on max donations, and milestones with incentives — like a pie-in-the-face if we reach $1,000.</p></div>
+<div class="step"><p class="num">03</p><h3>Social media</h3><p>Follow our campaign on <a href="https://www.instagram.com/dreamlabs_43">Instagram</a> and <a href="https://www.youtube.com/@dreamlabs43">YouTube</a> — reels, day-in-the-life, patient stories, and cooking challenges.</p></div>
+<div class="step"><p class="num">04</p><h3>Community events</h3><p>Cook-offs, hot wing challenges, live streams, and collabs with other accounts and community members — the cooking theme, out in the open.</p></div>
 </div>
 </section>
 
 <!-- Get involved -->
 <section class="involved" id="involved">
-<p class="eyebrow"><img src="assets/logo-mark.png" alt="" width="20" height="20">Get involved</p>
+<p class="eyebrow">Get involved</p>
 <h2>Donate or share the campaign</h2>
 <p>Donations go through our NPCF team page. Sharing the page helps too.</p>
 <div class="cta-row">
